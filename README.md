@@ -18,15 +18,15 @@ Fitur utama meliputi manajemen member, migrasi member, perhitungan bonus, dan ta
 ## Teknologi yang Digunakan
 - **Golang** (net/http, html/template)
 - **MySQL** (github.com/go-sql-driver/mysql)
-- **HTML + Bootstrap** untuk tampilan web sederhana
-
+- **HTML + CSS custom** untuk tampilan web
+  
 ---
 
 ## Instalasi
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/username/mlm-system.git
+git clone https://github.com/raihansiddiq/mlm-system.git
 cd mlm-system
 
 2. Install Dependency
