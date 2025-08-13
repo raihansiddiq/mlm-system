@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MLM Member Tree</title>
+    <style>
+        li strong {
+            margin-left: 4px;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f5f6fa;
+            color: #2f3640;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #273c75;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        li {
+            margin: 4px 0;
+            padding: 6px 10px;
+            background: #dcdde1;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        h2 {
+            margin-top: 30px;
+            color: #192a56;
+            border-bottom: 2px solid #718093;
+            padding-bottom: 5px;
+        }
+        form {
+            background: #f1f2f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border: none;
+            background: #273c75;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #40739e;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #273c75;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f1f2f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MLM Member Tree</h1>
+        {{template "memberList" .Roots}}
+
+        <h2>Tambah Member</h2>
+<form method="POST" action="/add-member">
+    <label>ID Member:</label>
+    <input type="text" name="id" required>
+
+    <label>Parent ID:</label>
+    <select name="parent_id">
+        <option value="">-- Root (tanpa parent) --</option>
+        {{range .AllMembers}}
+            <option value="{{.}}">{{.}}</option>
+        {{end}}
+    </select>
+
+    <button type="submit">Tambah</button>
+</form>
+
+<h2>Migrasi Member</h2>
+<form method="POST" action="/migrate-member">
+    <label>ID Member:</label>
+    <select name="id" required>
+        {{range .AllMembers}}
+            <option value="{{.}}">{{.}}</option>
+        {{end}}
+    </select>
+
+    <label>New Parent ID:</label>
+    <select name="new_parent_id">
+        <option value="">-- Root (tanpa parent) --</option>
+        {{range .AllMembers}}
+            <option value="{{.}}">{{.}}</option>
+        {{end}}
+    </select>
+
+    <button type="submit">Migrasi</button>
+</form>
+
+
+        <h2>Bonus Semua Member</h2>
+        <table>
+            <tr>
+                <th>Member ID</th>
+                <th>Bonus</th>
+            </tr>
+            {{range .BonusList}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>${{.Bonus}}</td>
+            </tr>
+            {{end}}
+        </table>
+    </div>
+</body>
+</html>
+
+{{define "memberList"}}
+<ul>
+    {{range .}}
+        <li>
+            {{if .Children}}
+                👤 <strong>{{.ID}}</strong>
+                {{template "memberList" .Children}}
+            {{else}}
+                ↳ <strong>{{.ID}}</strong>
+            {{end}}
+        </li>
+    {{end}}
+</ul>
+{{end}}
